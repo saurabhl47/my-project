@@ -1,0 +1,126 @@
+.main-content {
+  position: relative;
+  margin-left: 6.5cm;
+  padding: 80px 20px 20px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  width: calc(85%);
+  box-sizing: border-box;
+}
+
+h2 {
+  color: #1976d2;
+  margin-bottom: 20px;
+}
+
+/* Success & Error Messages */
+.error-msg {
+  color: #d32f2f;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.success-msg {
+  color: #388e3c;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+/* Add skill form */
+.skill-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.skill-input input,
+.skill-input select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  flex: 1;
+}
+
+.skill-input button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.skill-input button:hover {
+  background: #1565c0;
+}
+
+/* Skills List */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skill-card {
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-card h3 {
+  margin: 0;
+  color: #333;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #d32f2f;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  color: #b71c1c;
+}
+
+/* Rating bar */
+.rating-bar {
+  display: flex;
+  gap: 2px;
+  margin: 8px 0;
+}
+
+.rating-segment {
+  flex: 1;
+  height: 14px;
+  border: 1.5px dashed #ccc;
+  border-radius: 0;
+  transition: all 0.3s;
+}
+
+.rating-segment.round-left {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.rating-segment.round-right {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Colors for rating */
+.rating-segment.filled:nth-child(1) { background: #ff6b6b; }
+.rating-segment.filled:nth-child(2) { background: #ff9f43; }
+.rating-segment.filled:nth-child(3) { background: #feca57; }
+.rating-segment.filled:nth-child(4) { background: #1dd1a1; }
+.rating-segment.filled:nth-child(5) { background: #10ac84; }

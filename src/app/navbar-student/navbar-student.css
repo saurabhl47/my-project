@@ -1,23 +1,65 @@
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #1976d2;
-    padding: 12px 32px;
-    color: #fff;
-  }
-  .welcome {
-    font-size: 18px;
-    font-weight: 500;
-  }
-  .nav-links a {
-    color: #fff;
-    margin-left: 18px;
-    text-decoration: none;
-    font-size: 17px;
-    cursor: pointer;
-  }
-  .nav-links a.active, .nav-links a:hover {
-    color: #ffc107;
-  }
-  
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;             /* fixed width for sidebar */
+  height: 100vh;            /* full height */
+  background-color: #1976d2;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.sidebar .welcome {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.sidebar-links a {
+  display: block;
+  color: #fff;
+  padding: 12px 10px;
+  text-decoration: none;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  background-color: #1565c0; /* darker on hover */
+}
+
+/* Topbar (right of sidebar) */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 200px;          /* same as sidebar width */
+  right: 0;
+  height: 60px;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 900;
+}
+
+.topbar .profile-link {
+  text-decoration: none;
+  color: #1976d2;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Main content (dashboard, drives, etc.) */
+.main-content {
+  margin-left: 200px;      /* same as sidebar width */
+  padding: 80px 20px 20px 20px; /* top padding for topbar */
+}

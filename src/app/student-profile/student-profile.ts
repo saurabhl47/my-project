@@ -13,7 +13,16 @@ import { NavbarStudentComponent } from '../navbar-student/navbar-student';
   imports: [CommonModule, FormsModule, NavbarStudentComponent]
 })
 export class StudentProfile implements OnInit {
-  student: any = null;
+  student: any = {
+    fullName: '',
+    email: '',
+    phone: '',
+    batch: '',
+    college: '',
+    resumePath: '',
+    profilePicPath: '',
+    bio: ''
+  };
   success = '';
   error = '';
   username = '';
@@ -29,14 +38,16 @@ export class StudentProfile implements OnInit {
   }
 
   loadProfile() {
-    // Always set mode after loading the latest data
     this.api.getProfile().subscribe({
-      next: data => {
-        this.student = data;
+      next: (data: any) => {
+        this.student = {
+          ...this.student, // default fields
+          ...data          // overwrite with API data
+        };
         this.mode = (this.student.fullName && this.student.email) ? 'view' : 'fill';
       },
       error: () => {
-        this.student = {};
+        this.student = { ...this.student };
         this.mode = 'fill';
       }
     });
@@ -48,7 +59,7 @@ export class StudentProfile implements OnInit {
     this.api.updateProfile(this.student).subscribe({
       next: () => {
         this.success = 'Profile updated successfully!';
-        this.loadProfile();   // Calls loadProfile, which sets mode
+        this.loadProfile();
       },
       error: () => this.error = 'Update failed, please try again.'
     });
@@ -73,6 +84,21 @@ export class StudentProfile implements OnInit {
           this.success = 'Resume uploaded!';
         },
         error: () => this.error = 'Resume upload failed.'
+      });
+    }
+  }
+
+  onProfilePicChange(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      this.api.uploadProfilePic(formData).subscribe({  // <-- make sure API has uploadProfilePic
+        next: (res: any) => {
+          this.student.profilePicPath = res.path;
+          this.success = 'Profile picture uploaded!';
+        },
+        error: () => this.error = 'Profile picture upload failed.'
       });
     }
   }

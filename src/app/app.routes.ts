@@ -14,29 +14,36 @@ import { AdminProfilePage } from './admin-profile-page/admin-profile-page';
 import { AdminProfile } from './admin-profile/admin-profile';
 import { AdminUsers } from './admin-users/admin-users';
 import { AdminDriveDetails } from './admin-drive-details/admin-drive-details';
+import { SkillsComponent } from './skills/skills';
 
 export const routes: Routes = [
+  // Admin routes with AuthGuard
   {
-      path: 'admin',
-      canActivate: [AuthGuard],
-      children: [
-        { path: 'dashboard', component: AdminDashboard },
-        { path: 'drives', component: AdminDrives },
-        { path: 'drives/add', component: AdminAddDrive },   // Use plural 'drives' here
-        { path: 'admin-profile-page', component: AdminProfilePage },
-        { path: 'applications', component: AdminApplications },
-        { path: 'admin-profile', component: AdminProfile },
-        { path: 'users', component: AdminUsers },
-    { path: 'drives/:id', component: AdminDriveDetails },
-        { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      ]
-    },
+    path: 'admin',
+    canActivate: [AuthGuard],
+    children: [
+      { path: 'dashboard', component: AdminDashboard },
+      { path: 'drives', component: AdminDrives },
+      { path: 'drives/add', component: AdminAddDrive },
+      { path: 'drives/:id', component: AdminDriveDetails },
+      { path: 'profile', component: AdminProfilePage },
+      { path: 'applications', component: AdminApplications },
+      { path: 'users', component: AdminUsers },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+    ]
+  },
+
+  // Public routes (home/login/register)
   { path: '', component: Home },
   { path: 'login', component: AuthComponent },
   { path: 'register', component: AuthComponent },
+
+  // Student routes
   { path: 'dashboard', component: StudentDashboard },
   { path: 'profile', component: StudentProfile },
   { path: 'drives', component: Drives },
-  { path: 'admin-application', component: AdminApplications },
+  { path: 'skills', component: SkillsComponent },   // ✅ FIX: Added skills here for student
+
+  // Catch-all redirect
   { path: '**', redirectTo: '' }
 ];

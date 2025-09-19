@@ -1,0 +1,53 @@
+<app-student-navbar [username]="username"></app-student-navbar>
+
+<div class="main-content">
+  <h2>My Skills</h2>
+
+  <!-- Error & Success messages -->
+  <p *ngIf="error" class="error-msg">{{ error }}</p>
+  <p *ngIf="success" class="success-msg">{{ success }}</p>
+
+  <!-- Add skill form -->
+  <div class="skill-input">
+    <input [(ngModel)]="newSkill" placeholder="Enter skill (e.g. Java, Testing)" />
+    <select [(ngModel)]="newRating">
+      <option [ngValue]="null">Select Rating</option>
+      <option [ngValue]="1">Poor</option>
+      <option [ngValue]="2">Average</option>
+      <option [ngValue]="3">Good</option>
+      <option [ngValue]="4">Very Good</option>
+      <option [ngValue]="5">Excellent</option>
+    </select>
+    <button (click)="addSkill()">Add Skill</button>
+  </div>
+
+  <!-- Skills list -->
+  <div class="skills-list">
+    <div *ngFor="let skill of skills" class="skill-card">
+      <div class="skill-header">
+        <h3>{{ skill.name }}</h3>
+        <button class="delete-btn" (click)="deleteSkill(skill)">✕</button>
+      </div>
+
+      <div class="rating-bar">
+        <div
+          *ngFor="let step of [1,2,3,4,5]; let i = index"
+          class="rating-segment"
+          [class.filled]="step <= skill.rating"
+          [class.round-left]="i === 0"
+          [class.round-right]="i === 4"
+        ></div>
+      </div>
+
+      <p class="rating-label">
+        {{
+          skill.rating === 1 ? 'Poor' :
+          skill.rating === 2 ? 'Average' :
+          skill.rating === 3 ? 'Good' :
+          skill.rating === 4 ? 'Very Good' :
+          'Excellent'
+        }}
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
 import { Api } from '../api';
-import { NavbarStudentComponent } from '../navbar-student/navbar-student'; // or correct path
 import { CommonModule } from '@angular/common';
+import { NavbarStudentComponent } from '../navbar-student/navbar-student';
+import { RouterModule, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-student-dashboard',
   templateUrl: './student-dashboard.html',
   styleUrls: ['./student-dashboard.css'],
   standalone: true,
-  imports: [CommonModule, NavbarStudentComponent]
+  imports: [CommonModule,RouterModule,          // <-- needed for routerLink & router-outlet
+    RouterOutlet,NavbarStudentComponent]
 })
 export class StudentDashboard {
   username = '';

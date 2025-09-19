@@ -26,8 +26,6 @@ import { MatChipsModule } from '@angular/material/chips';
     MatListModule,
     MatCardModule,
     MatButtonModule,
-    AdminProfile,
-    BaseChartDirective,
     MatChipsModule
   ],
   templateUrl: './admin-dashboard.html',
