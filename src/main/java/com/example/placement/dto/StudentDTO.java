@@ -14,4 +14,8 @@ public class StudentDTO {
     private String resumePath;
     private String batch;
     private String college;
+
+    // New fields
+    private String bio;
+    private String profilePicPath;
 }

@@ -1,0 +1,14 @@
+<div class="sidebar">
+  <div class="welcome">
+    Welcome, {{ username }}
+  </div>
+  <div class="sidebar-links">
+    <a routerLink="/skills" routerLinkActive="active">Skills</a>
+    <a routerLink="/drives" routerLinkActive="active">View Drives</a>
+    <a (click)="logout()" style="cursor:pointer;">Logout</a>
+  </div>
+</div>
+
+<div class="topbar">
+  <a routerLink="/profile" routerLinkActive="active" class="profile-link">My Profile</a>
+</div>

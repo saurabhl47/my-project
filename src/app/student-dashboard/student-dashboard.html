@@ -1,0 +1,15 @@
+<!-- Sidebar with Navbar -->
+<app-student-navbar [username]="username"></app-student-navbar>
+
+<!-- Main content area -->
+<div class="main-content">
+  <!-- Topbar for My Profile link -->
+  <div class="topbar">
+    <a routerLink="/profile" routerLinkActive="active" class="profile-link">My Profile</a>
+  </div>
+
+  <!-- Routed components (dashboard, drives, profile, etc.) -->
+  <div class="content-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>

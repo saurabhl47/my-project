@@ -5,11 +5,13 @@ import java.time.LocalDate;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
+@AllArgsConstructor 
 public class DriveDTO {
     private Long id;
     private String companyName;
     private String jd;
     private LocalDate dateOfDrive;
     private String location;
+    private double salary;
+    private String criteria;
 }

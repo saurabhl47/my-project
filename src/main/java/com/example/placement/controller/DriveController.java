@@ -30,11 +30,11 @@ public class DriveController {
     @GetMapping
     public ResponseEntity<List<DriveDTO>> list() {
         List<DriveDTO> list = driveService.listAll().stream()
-                .map(d -> new DriveDTO(d.getId(), d.getCompanyName(), d.getJd(), d.getDateOfDrive(), d.getLocation()))
-                .collect(Collectors.toList());
+            .map(d -> new DriveDTO(d.getId(), d.getCompanyName(), d.getJd(), d.getDateOfDrive(), 
+                d.getLocation(), d.getSalary(), d.getCriteria())) // <-- This line is crucial
+            .collect(Collectors.toList());
         return ResponseEntity.ok(list);
     }
-
     @PostMapping
     public ResponseEntity<DriveDTO> createDrive(@RequestBody DriveDTO dto, java.security.Principal principal) {
         Drive d = new Drive();
@@ -42,7 +42,9 @@ public class DriveController {
         d.setJd(dto.getJd());
         d.setDateOfDrive(dto.getDateOfDrive());
         d.setLocation(dto.getLocation());
-        // createdBy = current user id
+        d.setSalary(dto.getSalary());
+        d.setCriteria(dto.getCriteria());
+        
         User u = userService.findByUsername(principal.getName());
         d.setCreatedBy(u.getId());
         Drive saved = driveService.create(d);

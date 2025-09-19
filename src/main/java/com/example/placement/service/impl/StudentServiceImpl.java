@@ -6,25 +6,24 @@ import com.example.placement.repository.StudentRepository;
 import com.example.placement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 @Service
 public class StudentServiceImpl implements StudentService {
 
-    @Autowired private StudentRepository studentRepository;
+    @Autowired
+    private StudentRepository studentRepository;
 
     @Override
     public Student createForUser(User user) {
         Student s = new Student();
         s.setUser(user);
-        s.setEmail(null);
         return studentRepository.save(s);
     }
 
     @Override
     public Student findByUser(User user) {
         return studentRepository.findByUser(user)
-                .orElseThrow(() -> new RuntimeException("Student profile not found"));
+                .orElseThrow(() -> new RuntimeException("Student not found for user: " + user.getUsername()));
     }
 
     @Override
@@ -34,10 +33,16 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public void updateResumePath(Long studentId, String path) {
-        Optional<Student> opt = studentRepository.findById(studentId);
-        if (opt.isEmpty()) throw new RuntimeException("Student not found");
-        Student s = opt.get();
-        s.setResumePath(path);
-        studentRepository.save(s);
+        studentRepository.updateResumePath(studentId, path);
+    }
+
+    @Override
+    public void updateProfilePicPath(Long studentId, String path) {
+        studentRepository.updateProfilePic(studentId, path);
+    }
+
+    @Override
+    public void updateBio(Long studentId, String bio) {
+        studentRepository.updateBio(studentId, bio);
     }
 }
